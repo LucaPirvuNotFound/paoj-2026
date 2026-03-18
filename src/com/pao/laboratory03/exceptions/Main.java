@@ -1,5 +1,10 @@
 package com.pao.laboratory03.exceptions;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+
 /**
  * Exercițiul 3 — Excepții (checked, unchecked, custom)
  *
@@ -62,6 +67,79 @@ public class Main {
     public static void main(String[] args) {
         // TODO: implementează pașii de mai sus
         // Hint: creează mai întâi InvalidAgeException.java și DuplicateEntryException.java
+        System.out.println("a) ===== NullPointerException ===");
+        riskyMethod();
+        System.out.println("b) ==== Custom exceptions ===");
+        try{
+            System.out.println(validateAge(200));
+        }
+        catch (InvalidAgeException e) {
+            System.out.println("InvalidAgeException: " + e.getMessage());
+        }
+        try{
+            addToList(Arrays.asList("Luca", "Maria", "Barbu", "Lorena"), "Luca");
+        }
+        catch (DuplicateEntryException e) {
+            System.out.println("DuplicateEntryException: " + e.getMessage());
+        }
+
+        System.out.println("c) ==== Multi-catch ===");
+        try{
+            addToList(new ArrayList<>(Arrays.asList("Luca", "Maria", "Barbu", "Lorena")), "Mata");
+            System.out.println(validateAge(200));
+        }
+        catch (InvalidAgeException | DuplicateEntryException e) {
+            System.out.println("Exceptie prinsa: " + e.getMessage());
+        }
+
+        System.out.println("\n=== 5. Catch ordering ===");
+        try {
+            System.out.println(validateAge(-1));
+        } catch (InvalidAgeException e) {
+
+            System.out.println("Specific: " + e.getMessage());
+        } catch (RuntimeException e) {
+
+            System.out.println("General: " + e.getMessage());
+        }
+
+        System.out.println("e) ==== Throw vs Throws ===");
+        try {
+            process(999);
+        }
+        catch (InvalidAgeException e) {
+            System.out.println("Metoda process() a aruncat: " + e.getMessage());
+        }
+
+    }
+
+    public static void process(int age) throws InvalidAgeException {
+        validateAge(age);
+        System.out.println("Salut " + age);
+    }
+
+    public static boolean validateAge(int age) {
+        if(age <= 0 || age > 150) throw new InvalidAgeException(age);
+        return true;
+    }
+
+    public static void addToList(List<String> v, String name) {
+        for (String nume : v) {
+            if (Objects.equals(nume, name)) throw new DuplicateEntryException(name);
+        }
+        v.add(name);
+    }
+    public static void riskyMethod() {
+        try {
+            String ceva = null;
+            System.out.println(ceva.length());
+        }
+        catch (NullPointerException e) {
+            System.out.println("Prins: " + e.getMessage());
+        }
+        finally {
+            System.out.println("Yay finally se executa mereu!!");
+        }
     }
 }
 

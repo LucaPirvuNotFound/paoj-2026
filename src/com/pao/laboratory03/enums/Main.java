@@ -51,6 +51,32 @@ public class Main {
     public static void main(String[] args) {
         // TODO: implementează pașii de mai sus
         // Hint: creează mai întâi fișierul Priority.java în acest pachet
+        for(Priority.prio p : Priority.prio.values()) {
+            System.out.println(p.getEmoji() + p.name() + "(level=" + p.getLevel() + " color=" + p.getColor());
+        }
+
+        System.out.println("====Switch pe prioritate====");
+        Priority.prio ceva = Priority.prio.HIGH;
+        switch (ceva) {
+            case LOW:
+                System.out.println("prioritate scazuta"); break;
+            case MEDIUM:
+                System.out.println("prioritate medie"); break;
+            case HIGH:
+                System.out.println("prioritate mare"); break;
+            case CRITICAL:
+                System.out.println("prioritate CRITICA!!!"); break;
+        }
+
+        Priority.prio test = Priority.prio.valueOf("CRITICAL");
+        System.out.println("Priority.valueOf(\"CRITICAL\") = " + test);
+
+        System.out.println("CRITICAL == CRITICAL? " + (test == Priority.prio.CRITICAL));
+        System.out.println("CRITICAL == HIGH? " + (test == Priority.prio.HIGH));
+
+        for(Priority.prio p : Priority.prio.values()) {
+            System.out.println("name= " + p.name() + " ordinal= " + p.ordinal());
+        }
     }
 }
 

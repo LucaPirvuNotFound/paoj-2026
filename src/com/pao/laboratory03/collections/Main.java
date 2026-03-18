@@ -1,5 +1,7 @@
 package com.pao.laboratory03.collections;
 
+import java.util.*;
+
 /**
  * Exercițiul 1 — Colecții: HashMap și TreeMap
  *
@@ -51,6 +53,42 @@ package com.pao.laboratory03.collections;
 public class Main {
     public static void main(String[] args) {
         // TODO: implementează cele 3 părți de mai sus
+        String[] words = {"java", "python", "java", "c++", "python", "java", "rust", "c++", "go"};
+        Map<String, Integer> frec = new HashMap<>();
+        for (String cuv : words) {
+            int frecventa = frec.getOrDefault(cuv, 0);
+//            frecventa++;
+            frec.put(cuv, frecventa + 1);
+        }
+        System.out.println("Map-ul cerut: \n" + frec);
+
+        if(frec.containsKey("rust")) {
+            System.out.println("Exista cheia rust");
+        }
+        else {
+            System.out.println("Noob, nu exista rust");
+        }
+        System.out.println("Cheile din frec: " + frec.keySet());
+        System.out.println("Valorile din frec: " + frec.values());
+
+        System.out.println("Parcurgere cu entry set: ");
+        for (Map.Entry<String, Integer> entry : frec.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
+
+        TreeMap<String, Integer> sorted_frec = new TreeMap<>(frec);
+
+        System.out.println("Tree-ul facut din hashmap: \n" + sorted_frec);
+        System.out.println("Prima cheie: " + sorted_frec.firstKey() + "\nUltima cheie: " + sorted_frec.lastKey());
+
+        Map<String, List<String>> materii = new HashMap<>();
+        materii.put("PAOJ", new ArrayList<>(Arrays.asList("Lorena", "Luca", "Barbu")));
+
+        System.out.println("PAOJ:\n" + materii.get("PAOJ"));
+        materii.put("AA(alcohoolics anonimous)", new ArrayList<>(Arrays.asList("Barbu", "Claudiu", "Rabu")));
+        materii.get("AA(alcohoolics anonimous)").add("Ionut");
+
+        System.out.println("AA(actualizat):\n" + materii.get("AA(alcohoolics anonimous)"));
     }
 }
 
