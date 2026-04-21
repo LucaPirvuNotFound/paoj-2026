@@ -13,7 +13,6 @@ public class Main {
     public static void main(String[] args) {
         List<Student> studenti = new ArrayList<>();
 
-        // Citesc fisierul folosind try-with-resources
         try (BufferedReader br = new BufferedReader(new FileReader(FILE_PATH))) {
             String line;
 
