@@ -68,9 +68,7 @@ public class Main {
 
         System.out.println();
 
-        
-        // ACTIUNEA 3: Cumpara un bilet
-        System.out.println("=== ACTIUNEA 3: Cumparare bilete ===");
+        System.out.println("ACTIUNEA 3: Cumparare bilete");
 
         try {
             Bilet b1 = biletService.cumparaBilet(1, 1);
